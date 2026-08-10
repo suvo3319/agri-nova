@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route, useNavigate, useLocation, Link, useParams } from "react-router-dom";
+// Changed BrowserRouter to HashRouter here
+import { HashRouter, Routes, Route, useNavigate, useLocation, Link, useParams } from "react-router-dom";
 import {
   ShoppingCart,
   ArrowLeft,
@@ -257,7 +258,8 @@ function AppContent() {
     cart.forEach((item) => {
       waMessage += `- *${item.name}*\n`;
       waMessage += `  Qty: ${item.quantity}  |  Rs. ${item.price} each\n`;
-      waMessage += `  Link: ${siteUrl}/product/${item.id}\n\n`;
+      // Updated link to include /#/ for HashRouter support
+      waMessage += `  Link: ${siteUrl}/#/product/${item.id}\n\n`; 
     });
 
     waMessage += `*Estimated Total: Rs. ${cartTotal}*\n\n`;
@@ -606,7 +608,6 @@ function AppContent() {
                 <ArrowLeft size={18} className="mr-2" /> Return to Bag
               </Link>
 
-              {/* Reduced mobile padding here (p-5 vs p-12) */}
               <div className="bg-white dark:bg-slate-900/50 rounded-[2.5rem] border border-slate-200 dark:border-slate-800 p-5 sm:p-12 shadow-xl shadow-slate-200/50 dark:shadow-none">
                 <h2 className="text-2xl sm:text-3xl font-black mb-6 sm:mb-8">Delivery Details</h2>
 
@@ -638,7 +639,6 @@ function AppContent() {
                   </div>
 
                   <div className="pt-6 sm:pt-8">
-                    {/* Fixed padding and text sizing for mobile here */}
                     <button
                       type="submit"
                       className="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white text-base sm:text-lg font-extrabold py-4 px-4 sm:py-5 rounded-2xl transition-all hover:-translate-y-1 active:translate-y-0 shadow-lg shadow-[#25D366]/40 flex items-center justify-center gap-2 sm:gap-3"
@@ -729,10 +729,11 @@ function AppContent() {
   );
 }
 
+// Wrapper updated to use HashRouter
 export default function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <AppContent />
-    </BrowserRouter>
+    </HashRouter>
   );
 }
